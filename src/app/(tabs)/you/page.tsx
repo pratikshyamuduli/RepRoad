@@ -49,7 +49,16 @@ export default function YouPage() {
         <div className="flex flex-col gap-4 text-soft">
           <p>
             <strong className="text-text">On our server:</strong> your nickname, colour, level and
-            finished sessions, in a guest profile without an email. That is why you don&apos;t need to log in.
+            finished sessions, your crews and cheers, and how many coach messages you sent today. It is a guest
+            profile without an email. That is why you don&apos;t need to log in.
+          </p>
+          <p>
+            <strong className="text-text">Shown to your crew:</strong> your nickname, colour and the
+            sessions you finish while you are in it.
+          </p>
+          <p>
+            <strong className="text-text">Sent to Google Gemini:</strong> only what you write to the
+            coach. The chat itself is kept on this phone.
           </p>
           <p>
             <strong className="text-text">Only on this phone:</strong> age, height, weight, what to

@@ -1,5 +1,6 @@
 // Opens the front camera and loads the pose model. Everything runs in the browser from our
 // own files in /public/mediapipe, so no picture ever leaves the phone.
+// The library also tries to send usage figures to Google. The header in next.config.ts stops that.
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 
 const FILES = "/mediapipe/1.5.0"; // same version as in package.json

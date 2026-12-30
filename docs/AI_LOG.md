@@ -86,3 +86,27 @@ One entry per phase: what was asked, what was generated and what broke.
 
 **What I fixed or decided myself**
 
+
+
+## Phase 4: Crew, Coach and clean-up (30 Dec 2026)
+
+**Tool:** Claude Code
+
+**Asked for**
+- The core of SPEC.md section 6.5: crews, invite links, the shared road, a feed with cheers and a labelled Demo crew. World, posts, photos, comments and nudges were left out.
+- Section 6.7 as a text chat only, with built-in replies when Gemini is not available.
+- Remove the Play tab, and write the README and notes.
+
+**Generated**
+- Crew routes and screens, `scripts/seed-demo.mjs`, and a test that runs the real routes on an in-memory Postgres to check that non-members can't read or write a crew.
+- `src/lib/coach.ts` with the safety check and tips, `src/lib/gemini.ts` for the AI, and daily limits.
+
+**Broke, and how it was solved**
+- The plan safety tests ran out of time when several checks ran at once. They now have a longer time limit.
+- A search for secrets in the browser code showed that the MediaPipe library can send usage figures to Google. A header now lets the pages connect only to our own server.
+
+**Not tested**
+- Gemini was tested with stand-in answers, not with a real key. Crews were tested on a temporary in-memory Postgres, not the real database.
+
+**What I fixed or decided myself**
+

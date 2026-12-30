@@ -6,7 +6,6 @@ import { AppIcon, PersonIcon } from "./app-icon";
 const TABS = [
   { href: "/", label: "Today", icon: <AppIcon name="consistency" size={24} road={false} /> },
   { href: "/crew", label: "Crew", icon: <AppIcon name="crew" size={24} road={false} /> },
-  { href: "/play", label: "Play", icon: <AppIcon name="challenge" size={24} road={false} /> },
   { href: "/coach", label: "Coach", icon: <AppIcon name="coach" size={24} road={false} /> },
   { href: "/you", label: "You", icon: <PersonIcon size={24} /> },
 ];

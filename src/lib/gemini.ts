@@ -29,7 +29,7 @@ async function ask(model: string, key: string, messages: ChatMessage[]) {
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: RULES }] },
       contents: messages.map((m) => ({ role: m.from === "you" ? "user" : "model", parts: [{ text: m.text }] })),
-      generationConfig: { maxOutputTokens: 1000, temperature: 0.6 },
+      generationConfig: { maxOutputTokens: 1000 },
     }),
   });
   if (!response.ok) throw new Error(`Gemini answered ${response.status}`);
