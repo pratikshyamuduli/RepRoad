@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* ---- Colours ----
+   Every colour in the app is a variable here. Dark is the default. */
+:root {
+  color-scheme: dark;
+  --desk: #020302; /* behind the phone frame on a laptop, in both themes */
+  --bg: #050706;
+  --glow: #101a10;
+  --card-from: #0e1410;
+  --card-to: #151f16;
+  --text: #f4f7f2;
+  --text-soft: #a4aea5;
+  --line: rgb(255 255 255 / 0.09);
+  --accent: #b7ff00;
+  --on-accent: #101800;
+  --accent-soft: rgb(183 255 0 / 0.12);
+  --quiet: rgb(255 255 255 / 0.05);
+  --glass: rgb(20 28 21 / 0.72);
+  --scrim: rgb(0 0 0 / 0.6);
+  --logo-ink: #f4f5f7;
+
+  --water: #7fb2f5;
+  --meals: #f2c36b;
+  --mood: #b9a5f5;
+  --workout: #f59a83;
+  --crew: #74c7c2;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f4f6;
+  --glow: #f3f4f6;
+  --card-from: #ffffff;
+  --card-to: #ffffff;
+  --text: #1d2026;
+  --text-soft: #5b606b;
+  --line: rgb(20 24 32 / 0.1);
+  --accent: #1f7a75;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(31 122 117 / 0.1);
+  --quiet: rgb(20 24 32 / 0.04);
+  --glass: rgb(255 255 255 / 0.78);
+  --scrim: rgb(20 24 32 / 0.4);
+  --logo-ink: #1d2026;
+
+  --water: #3f7fd6;
+  --meals: #b3770f;
+  --mood: #7a5fd0;
+  --workout: #dd6a4e;
+  --crew: #2a8f8a;
+}
+
+/* Makes the variables usable as Tailwind classes, such as bg-accent. */
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --color-desk: var(--desk);
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-soft: var(--text-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-quiet: var(--quiet);
+  --color-glass: var(--glass);
+  --color-scrim: var(--scrim);
+  --color-water: var(--water);
+  --color-meals: var(--meals);
+  --color-mood: var(--mood);
+  --color-workout: var(--workout);
+  --color-crew: var(--crew);
+}
+
+/* ---- Base ---- */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- Phone ----
+   Full screen on a phone, a centred 390 x 844 frame on a laptop.
+   container-type lets the splash measure the frame, and keeps overlays inside it. */
+.phone {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  container-type: size;
+  background: radial-gradient(120% 340px at 50% 0, var(--glow), transparent) var(--bg);
+}
+
+@media (min-width: 600px) and (min-height: 500px) {
+  body {
+    display: grid;
+    place-items: center;
+    background: var(--desk);
+  }
+  .phone {
+    width: 390px;
+    height: min(844px, 100dvh - 32px);
+    border-radius: 44px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+}
+
+.card {
+  background: linear-gradient(160deg, var(--card-from), var(--card-to));
+  border: 1px solid var(--line);
+}
+
+/* ---- Motion ---- */
+.screen-in {
+  animation: screen-in 240ms ease-out backwards;
+}
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Splash, 1.8 seconds in total. Plain CSS, so it starts before any JavaScript loads. */
+[data-splash="seen"] .splash {
+  display: none;
+}
+.splash {
+  background: var(--bg);
+  animation: splash-out 300ms 1500ms ease-in forwards;
+}
+.splash-ring {
+  /* pathLength is 1. Going from 1 to 2 draws the ring backwards, so it ends at the arrow. */
+  stroke-dasharray: 1;
+  animation:
+    splash-ring 650ms ease-in-out backwards,
+    splash-show 1ms 40ms backwards;
+  stroke-dashoffset: 2;
+}
+.splash-arrow,
+.splash-button {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-pop 200ms 600ms cubic-bezier(0.3, 1.7, 0.6, 1) backwards;
+}
+.splash-button {
+  transform-origin: bottom;
+  animation-delay: 740ms;
+}
+.splash-road {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: splash-grow 300ms 860ms ease-out backwards;
+}
+.splash-word {
+  animation:
+    splash-show 220ms 1120ms ease-out backwards,
+    splash-hide 150ms 1420ms ease-in forwards;
+}
+.splash-mark {
+  /* Ends where the small logo sits at the top left of Today. */
+  animation: splash-move 380ms 1420ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+@keyframes splash-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes splash-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes splash-hide {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes splash-grow {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+@keyframes splash-move {
+  to {
+    transform: translate(calc(-50cqw + 36px), calc(-50cqh + 42px)) scale(0.27);
+  }
+}
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* The finished logo shows for a moment, then goes. Nothing moves. */
+  .splash {
+    animation: splash-out 1ms 700ms forwards !important;
+  }
+}
