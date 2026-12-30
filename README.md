@@ -27,6 +27,7 @@ Then open http://localhost:3000. The app also opens without a database, but the 
 |---|---|
 | `npm run dev` | Starts the app for development |
 | `npm run lint` | Checks code style and common mistakes |
+| `npm test` | Runs the unit tests for the plan and the check-in rules |
 | `npm run typecheck` | Checks the TypeScript types |
 | `npm run build` | Makes the production build |
 | `npm run db:push` | Copies the tables in `src/db/schema.ts` to the database |
@@ -43,12 +44,13 @@ Names are in [.env.example](.env.example). Real values live only in Vercel and i
 | `src/app` | Pages and API routes |
 | `src/components` | Reusable parts such as Button, Card and Sheet |
 | `src/db` | Database tables and connection |
-| `src/lib` | Brand name, theme and guest identity |
-| `src/data` | Icon shapes, generated from `icons/` |
+| `src/lib` | Plan engine, tunable numbers, on-device storage, theme and guest identity |
+| `src/data` | Move library, the first road, and icon shapes generated from `icons/` |
 
 ## Privacy
 
 - A guest profile is created without a name or email. The browser holds a random token in an httpOnly cookie, and the database stores only its hash.
+- Age, height, weight, go-easy areas, cycle details, check-ins and water stay in the browser's own storage. The server accepts only nickname, colour and level, and refuses anything else.
 - No API keys are in this repository or in the code sent to the browser.
 
 ## Credits
@@ -59,4 +61,5 @@ Names are in [.env.example](.env.example). Real values live only in Vercel and i
 - [Motion](https://motion.dev) (MIT), [SWR](https://swr.vercel.app) (MIT), [Zod](https://zod.dev) (MIT)
 - [Lucide](https://lucide.dev) icons (ISC) for small controls
 - [Manrope](https://fonts.google.com/specimen/Manrope) font (SIL Open Font License 1.1)
+- [Vitest](https://vitest.dev) (MIT) for tests
 - [sharp](https://sharp.pixelplumbing.com) (Apache 2.0), used to export the app icons

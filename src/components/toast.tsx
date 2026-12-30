@@ -1,5 +1,5 @@
 "use client";
-// Short messages above the bottom bar. Use: const toast = useToast(); toast("Saved");
+// Short messages at the top, where they don't cover what you are tapping. Use: const toast = useToast(); toast("Saved");
 import { AnimatePresence, motion } from "motion/react";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
@@ -25,14 +25,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div
         role="status"
-        className="pointer-events-none absolute inset-x-5 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-40 flex justify-center"
+        className="pointer-events-none absolute inset-x-5 top-[calc(1rem+env(safe-area-inset-top))] z-40 flex justify-center"
       >
         <AnimatePresence mode="wait">
           {toast && (
             <motion.p
               key={toast.id}
               className="card rounded-full px-5 py-3 text-sm font-semibold"
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}

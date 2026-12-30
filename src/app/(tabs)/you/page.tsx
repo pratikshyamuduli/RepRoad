@@ -1,5 +1,6 @@
 "use client";
 import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { AppIcon } from "@/components/app-icon";
 import { Card } from "@/components/card";
@@ -7,6 +8,8 @@ import { Screen } from "@/components/screen";
 import { Sheet } from "@/components/sheet";
 import { ThemePicker } from "@/components/theme-switch";
 import { useGuest } from "@/lib/use-guest";
+
+const ROW = "flex min-h-13 items-center justify-between text-left font-bold";
 
 export default function YouPage() {
   const { data: guest, error } = useGuest();
@@ -29,25 +32,29 @@ export default function YouPage() {
         <ThemePicker />
       </section>
 
-      <button
-        type="button"
-        onClick={() => setStoreOpen(true)}
-        className="flex min-h-13 items-center justify-between text-left font-bold"
-      >
-        What we store
-        <ChevronRight size={20} className="text-soft" />
-      </button>
+      <div className="flex flex-col">
+        <Link href="/start" className={ROW}>
+          My answers
+          <ChevronRight size={20} className="text-soft" />
+        </Link>
+        <button type="button" onClick={() => setStoreOpen(true)} className={ROW}>
+          What we store
+          <ChevronRight size={20} className="text-soft" />
+        </button>
+      </div>
 
       <Sheet open={storeOpen} onClose={() => setStoreOpen(false)} title="What we store">
         <div className="flex flex-col gap-4 text-soft">
           <p>
-            <strong className="text-text">On our server:</strong> a guest profile with no name or
-            email. It was made when you opened the app, so you don&apos;t need to log in.
+            <strong className="text-text">On our server:</strong> your nickname, colour and level,
+            in a guest profile without an email. That is why you don&apos;t need to log in.
           </p>
           <p>
-            <strong className="text-text">On this phone:</strong> your theme choice, and a cookie
-            that tells us which guest you are.
+            <strong className="text-text">Only on this phone:</strong> age, height, weight, what to
+            go easy on, cycle details, check-ins, water, your session settings and your theme. We
+            never send these to our server or to any AI.
           </p>
+          <p>A cookie tells us which guest you are.</p>
         </div>
       </Sheet>
     </Screen>

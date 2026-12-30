@@ -90,6 +90,10 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+/* An open sheet takes focus for screen readers. It needs no ring of its own. */
+[role="dialog"]:focus-visible {
+  outline: none;
+}
 
 /* ---- Phone ----
    Full screen on a phone, a centred 390 x 844 frame on a laptop.
@@ -222,4 +226,36 @@ body {
   .splash {
     animation: splash-out 1ms 700ms forwards !important;
   }
+}
+
+/* Breathing ring: 4 seconds in, 6 seconds out. */
+.breathe {
+  animation: breathe 10s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.55);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Text, number and date inputs. 16px text stops iPhones from zooming in. */
+.field {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--quiet);
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+.field::placeholder {
+  color: var(--text-soft);
+  font-weight: 500;
 }
