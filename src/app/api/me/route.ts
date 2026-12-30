@@ -5,11 +5,12 @@ import { count, eq } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "@/db";
 import { guests, sessions } from "@/db/schema";
+import { Nickname } from "@/lib/crews";
 import { deleteGuest, getGuest, getOrCreateGuest } from "@/lib/guest";
 
 // strictObject refuses unknown fields, so health answers can never be saved by mistake.
 const ProfileInput = z.strictObject({
-  nickname: z.string().trim().min(1).max(20).nullable(),
+  nickname: Nickname.nullable(),
   avatarColour: z.enum(["workout", "meals", "crew", "water", "mood"]),
   level: z.enum(["new", "some", "back", "regular"]),
 });

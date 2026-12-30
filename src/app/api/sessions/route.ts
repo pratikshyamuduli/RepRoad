@@ -3,7 +3,8 @@ import { and, count, desc, eq, lt } from "drizzle-orm";
 import { z } from "zod";
 import { EXERCISE_BY_ID } from "@/data/exercises";
 import { getDb } from "@/db";
-import { crewMembers, movesLedger, sessions } from "@/db/schema";
+import { crewMembers, movesLedger, posts, sessions } from "@/db/schema";
+import { effortPostId } from "@/lib/crews";
 import { getOrCreateGuest } from "@/lib/guest";
 import { countMoves, isComeback } from "@/lib/rules";
 
@@ -55,11 +56,16 @@ export async function POST(request: Request) {
         .insert(sessions)
         .values({ id, guestId: guest.id, kind: "workout", exercises, moves: moves.total, seconds, createdAt: finishedAt })
         .onConflictDoNothing();
-      // A batch is all or nothing: a saved session always has its crew moves.
+      // A batch is all or nothing: a saved session always has its crew moves and feed entry.
       if (crews.length === 0) await addSession;
       else {
         const credits = crews.map(({ crewId }) => ({ crewId, guestId: guest.id, sessionId: id, moves: moves.total }));
-        await db.batch([addSession, db.insert(movesLedger).values(credits).onConflictDoNothing()]);
+        const entries = crews.map(({ crewId }) => ({ id: effortPostId(id, crewId), crewId, guestId: guest.id, kind: "effort" as const, sessionId: id }));
+        await db.batch([
+          addSession,
+          db.insert(movesLedger).values(credits).onConflictDoNothing(),
+          db.insert(posts).values(entries).onConflictDoNothing(),
+        ]);
       }
     }
 

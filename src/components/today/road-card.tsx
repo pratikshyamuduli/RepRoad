@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { AppIcon } from "@/components/app-icon";
 import { Card } from "@/components/card";
 import { FIRST_ROAD } from "@/data/road";
 
-/** Preview of the first road and its stops. */
+/** The first road and its stops, with a way into Crew. */
 export function RoadCard() {
   return (
     <Card className="flex flex-col gap-4">
@@ -28,6 +29,9 @@ export function RoadCard() {
           ))}
         </ol>
       </div>
+      <Link href="/crew" className="grid min-h-13 place-items-center rounded-[14px] border border-line bg-quiet font-bold">
+        Open the crew road
+      </Link>
     </Card>
   );
 }

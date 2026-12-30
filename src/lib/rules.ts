@@ -48,6 +48,10 @@ export function countMoves(done: DoneMove[], seconds: number, comeback: boolean)
   return { effort: base, total: (base + SHOW_UP_MOVES) * (comeback ? COMEBACK_TIMES : 1) };
 }
 
+// ---- Crews ----
+export const MAX_CREW_MEMBERS = 8;
+export const MAX_CREWS_EACH = 10;
+
 // ---- Water ----
 export const DEFAULT_GLASSES = 8; // a simple default, not medical advice
 export const WATER_NUDGE_MINUTES = 60;

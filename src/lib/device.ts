@@ -116,6 +116,11 @@ export function updateDevice(change: (device: Device) => Device) {
   listeners.forEach((listener) => listener());
 }
 
+/** Saves the name used in crews. Someone who joins by link starts with the beginner answers. */
+export function saveNickname(nickname: string) {
+  updateDevice((device) => ({ ...device, profile: { ...(device.profile ?? STARTER_PROFILE), nickname } }));
+}
+
 /** Removes everything this app has saved in the browser. */
 export function clearDevice() {
   for (const store of [localStorage, sessionStorage]) {
