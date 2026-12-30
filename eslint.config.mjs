@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Not our code: MediaPipe files served as they are.
+    "public/mediapipe/**",
   ]),
 ]);
 

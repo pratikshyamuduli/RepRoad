@@ -1,15 +1,27 @@
 "use client";
 import { Minus } from "lucide-react";
-import type { Dispatch } from "react";
+import { useEffect, useState, type Dispatch } from "react";
+import { AppIcon } from "@/components/app-icon";
 import { Button } from "@/components/button";
 import type { Profile } from "@/lib/device";
 import { swapMove, type Plan } from "@/lib/plan";
 import type { PlayerAction, PlayerState } from "@/lib/player";
+import { COUNTER_FOR, type CounterKind } from "@/lib/rep-counter";
+import { CameraCounter } from "./camera-counter";
 import { Figure } from "./figure";
 
-type MoveScreenProps = { state: PlayerState; plan: Plan; profile: Profile; dispatch: Dispatch<PlayerAction> };
+type MoveScreenProps = {
+  state: PlayerState;
+  plan: Plan;
+  profile: Profile;
+  dispatch: Dispatch<PlayerAction>;
+  camera: { kind?: CounterKind; on: boolean; setOn: (on: boolean) => void; setReady: (ready: boolean) => void };
+};
 
-export function MoveScreen({ state, plan, profile, dispatch }: MoveScreenProps) {
+const NEXT_AFTER_MS = 1200;
+
+export function MoveScreen({ state, plan, profile, dispatch, camera }: MoveScreenProps) {
+  const [problem, setProblem] = useState<string | null>(null);
   const { move, part } = state.steps[state.index];
   const { exercise, amount } = move;
   const { count, mode, paused } = state;
@@ -18,6 +30,14 @@ export function MoveScreen({ state, plan, profile, dispatch }: MoveScreenProps) 
   const easier = swapMove(move, "easier", profile, plan);
   const harder = swapMove(move, "harder", profile, plan);
 
+  // With the camera the phone is out of reach, so go on when the last rep is done.
+  const allDone = camera.kind !== undefined && !timed && !paused && count >= amount;
+  useEffect(() => {
+    if (!allDone) return;
+    const timer = setTimeout(() => dispatch({ type: "next" }), NEXT_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [allDone, dispatch]);
+
   return (
     <div className="screen-in flex min-h-0 flex-1 flex-col">
       <div className="pt-2 text-center">
@@ -25,17 +45,43 @@ export function MoveScreen({ state, plan, profile, dispatch }: MoveScreenProps) 
         <h1 className="text-2xl font-extrabold tracking-tight">{exercise.name}</h1>
       </div>
 
-      <div className="min-h-0 flex-1 py-2">
-        <Figure exerciseId={exercise.id} name={exercise.name} still={paused} />
+      <div className="relative min-h-0 flex-1 py-2">
+        {camera.kind ? (
+          <CameraCounter
+            kind={camera.kind}
+            showCount={timed}
+            onRep={() => dispatch({ type: "rep" })}
+            onReady={camera.setReady}
+            onProblem={(message) => {
+              setProblem(message);
+              camera.setOn(false);
+            }}
+          />
+        ) : (
+          <Figure exerciseId={exercise.id} name={exercise.name} still={paused} />
+        )}
+        {COUNTER_FOR[exercise.id] && !ready && (
+          <button
+            type="button"
+            onClick={() => {
+              setProblem(null);
+              camera.setOn(!camera.on);
+            }}
+            className="card absolute top-2 right-0 flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold"
+          >
+            {camera.on ? "Use taps" : <><AppIcon name="camera" size={20} /> Camera</>}
+          </button>
+        )}
       </div>
+      {problem && <p role="alert" className="pb-2 text-center text-sm font-semibold">{problem}</p>}
 
       {timed ? <Timer count={count} amount={amount} ready={ready} /> : <TapCounter count={count} amount={amount} dispatch={dispatch} disabled={ready} />}
 
-      <p className="py-2 text-center text-soft">{exercise.howTo}</p>
+      {!camera.kind && <p className="py-2 text-center text-soft">{exercise.howTo}</p>}
 
-      <div className="flex min-h-11 justify-center gap-2 pb-3">
-        {easier && <SwapButton label="Easier" name={easier.exercise.name} onClick={() => dispatch({ type: "swap", to: easier })} />}
-        {harder && <SwapButton label="Harder" name={harder.exercise.name} onClick={() => dispatch({ type: "swap", to: harder })} />}
+      <div className={`flex justify-center gap-2 pb-3 ${camera.kind ? "pt-3" : "min-h-11"}`}>
+        {!camera.kind && easier && <SwapButton label="Easier" name={easier.exercise.name} onClick={() => dispatch({ type: "swap", to: easier })} />}
+        {!camera.kind && harder && <SwapButton label="Harder" name={harder.exercise.name} onClick={() => dispatch({ type: "swap", to: harder })} />}
       </div>
 
       {ready ? (

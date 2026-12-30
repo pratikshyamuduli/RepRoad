@@ -65,3 +65,24 @@ One entry per phase: what was asked, what was generated and what broke.
 
 **What I fixed or decided myself**
 
+
+## Phase 3B: Camera rep counter (30 Dec 2026)
+
+**Tool:** Claude Code
+
+**Asked for**
+- SPEC.md section 6.4, part B: count squats, arm raises and marching with the camera, in the browser only, with taps always available.
+
+**Generated**
+- `src/lib/rep-counter.ts`, the counting logic without any camera code, tested with made-up landmarks: near and far, slow and fast, shaky points, a slow phone and leaving the picture.
+- `src/lib/pose-camera.ts` and `src/components/player/camera-counter.tsx`, which open the camera, load the self-hosted MediaPipe model and draw the skeleton.
+- Clear messages for a blocked, missing or busy camera, slow loading and a model that fails to load.
+
+**Broke, and how it was solved**
+- Marching counted 18 of 20 steps when the test computer was overloaded. The marching limits and smoothing were changed, and a slow-phone test was added. The same overloaded test then counted 20 of 20.
+
+**Not tested**
+- The real model was tested with one photo of a person and with an animated figure doing a known number of reps. It has not been tested on a moving person, on a real phone, or for sit-to-stand with a chair.
+
+**What I fixed or decided myself**
+

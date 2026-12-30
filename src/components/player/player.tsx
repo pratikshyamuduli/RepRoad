@@ -8,6 +8,7 @@ import { Sheet } from "@/components/sheet";
 import type { Profile } from "@/lib/device";
 import { DOCTOR_LINE, STOP_LINE, type Plan } from "@/lib/plan";
 import { playerReducer, startPlayer } from "@/lib/player";
+import { COUNTER_FOR } from "@/lib/rep-counter";
 import { flushSessions, recordSession } from "@/lib/sessions";
 import { useClock } from "@/lib/use-clock";
 import { EndScreen } from "./end-screen";
@@ -22,7 +23,13 @@ export function Player(props: PlayerProps) {
   const [{ plan, profile, showUps, id }] = useState(() => ({ ...props, id: crypto.randomUUID() }));
   const [state, dispatch] = useReducer(playerReducer, plan, startPlayer);
   const { mode, paused, index, steps, done, seconds } = state;
-  const running = (mode === "move" || mode === "rest") && !paused;
+  // The camera choice stays on for the next moves it can count.
+  const [cameraOn, setCameraOn] = useState(false);
+  const [cameraReady, setCameraReady] = useState(false);
+  const kind = cameraOn && mode === "move" ? COUNTER_FOR[steps[index].move.exercise.id] : undefined;
+  // The timer waits while the camera is starting or cannot see the person.
+  const holding = kind !== undefined && steps[index].move.exercise.unit === "seconds" && !cameraReady;
+  const running = (mode === "move" || mode === "rest") && !paused && !holding;
   const didSomething = Object.keys(done).length > 0;
 
   useClock(running, (passed) => dispatch({ type: "tick", seconds: passed }));
@@ -67,7 +74,7 @@ export function Player(props: PlayerProps) {
       {mode === "rest" ? (
         <RestScreen next={steps[index + 1].move} left={state.restLeft} onReady={() => dispatch({ type: "endRest" })} />
       ) : (
-        <MoveScreen key={`${index}-${steps[index].move.exercise.id}`} state={state} plan={plan} profile={profile} dispatch={dispatch} />
+        <MoveScreen key={`${index}-${steps[index].move.exercise.id}`} state={state} plan={plan} profile={profile} dispatch={dispatch} camera={{ kind, on: cameraOn, setOn: setCameraOn, setReady: setCameraReady }} />
       )}
       <p className="pt-2 text-center text-xs text-soft">
         {STOP_LINE} {plan.seeDoctor && mode === "ready" && DOCTOR_LINE}

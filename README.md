@@ -51,6 +51,7 @@ Names are in [.env.example](.env.example). Real values live only in Vercel and i
 
 - A guest profile is created without a name or email. The browser holds a random token in an httpOnly cookie, and the database stores only its hash.
 - Age, height, weight, go-easy areas, cycle details, check-ins and water stay in the browser's own storage. The server accepts only nickname, colour and level, and refuses anything else.
+- The camera rep counter runs in the browser. Video is never recorded or sent anywhere.
 - No API keys are in this repository or in the code sent to the browser.
 
 ## Credits
@@ -61,5 +62,6 @@ Names are in [.env.example](.env.example). Real values live only in Vercel and i
 - [Motion](https://motion.dev) (MIT), [SWR](https://swr.vercel.app) (MIT), [Zod](https://zod.dev) (MIT)
 - [Lucide](https://lucide.dev) icons (ISC) for small controls
 - [Manrope](https://fonts.google.com/specimen/Manrope) font (SIL Open Font License 1.1)
+- [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) 1.5.0 and its lite pose model by Google (Apache 2.0), served from `public/mediapipe`
 - [Vitest](https://vitest.dev) (MIT) for tests
 - [sharp](https://sharp.pixelplumbing.com) (Apache 2.0), used to export the app icons
