@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from "react";
 import type { Equipment } from "@/data/exercises";
 import type { CheckIn, GoEasy, Level } from "./plan";
+import type { ChatMessage } from "./coach";
 import { DEFAULT_GLASSES } from "./rules";
 
 export const COLOURS = ["workout", "meals", "crew", "water", "mood"] as const;
@@ -44,6 +45,8 @@ export type Device = {
   lastSession: (SessionResult & { at: number; saved: boolean }) | null;
   /** Finished sessions the server has not confirmed yet. */
   pending: PendingSession[];
+  /** The coach chat. */
+  chat: ChatMessage[];
 };
 
 export type SessionResult = { id: string; effort: number; moves: number; comeback: boolean };
@@ -80,6 +83,7 @@ const EMPTY: Device = {
   showUps: 0,
   lastSession: null,
   pending: [],
+  chat: [],
 };
 
 /** The only profile fields the server may see. */

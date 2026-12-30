@@ -52,6 +52,13 @@ export function countMoves(done: DoneMove[], seconds: number, comeback: boolean)
 export const MAX_CREW_MEMBERS = 8;
 export const MAX_CREWS_EACH = 10;
 
+// ---- Coach ----
+export const AI_MESSAGES_EACH = 20; // per guest per day
+export const AI_MESSAGES_ALL = 500; // everyone together per day
+export const CHAT_SENT = 10; // latest messages the coach sees
+export const CHAT_KEPT = 40; // messages kept on the phone
+export const MESSAGE_LENGTH = 500;
+
 // ---- Water ----
 export const DEFAULT_GLASSES = 8; // a simple default, not medical advice
 export const WATER_NUDGE_MINUTES = 60;
