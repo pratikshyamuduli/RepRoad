@@ -4,7 +4,7 @@
 
 You and your friends share one road. Every rep anyone does moves the whole crew along it, so nobody can fall behind. RepRoad is a fitness app for people who have started and quit before. It runs in any mobile browser, with no login and nothing to install.
 
-- **Live app:** (link to be added)
+- **Live app:** https://rep-road-five.vercel.app
 - **One-page note:** [docs/ONE_PAGE_NOTE.md](docs/ONE_PAGE_NOTE.md)
 - **How AI was used:** [docs/AI_NOTES.md](docs/AI_NOTES.md), with a log per phase in [docs/AI_LOG.md](docs/AI_LOG.md)
 

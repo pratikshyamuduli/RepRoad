@@ -20,6 +20,7 @@ Most fitness apps punish this person with broken streaks, rankings and guilt. Re
 
 ## What I would improve next
 
+- **Real accounts:** optional secure sign-in, so progress moves between phones.
 - **World feed:** public posts, with reporting, hiding and blocking ready from the start.
 - **Photos** in crew posts, with location data removed on the phone.
 - **Meal photos:** simple, kind feedback on a plate, without calorie counting.

@@ -2,8 +2,10 @@
 
 ## Tools
 
-- **Claude Code** wrote the code, tests and documents from the prompts below.
-- **Google Gemini** answers messages in the Coach tab of the finished app. The rules it gets are in `src/lib/gemini.ts`.
+- **Claude (chat)** helped me plan, write the spec and prompts, draw logo options and fix setup problems.
+- **Claude Code** wrote the code, tests and first drafts of the documents from those prompts.
+- **Google Gemini** answers messages in the Coach tab. Its rules are in `src/lib/gemini.ts`.
+- **Demo video:** animated with Claude using real app screens. The voiceover is AI-generated (Kokoro).
 
 ## Key prompts
 
@@ -18,4 +20,9 @@ What was generated and what broke in each phase is in [AI_LOG.md](AI_LOG.md).
 
 ## What I fixed or decided myself
 
-
+- **Features:** I started with my own list: a lighter start for beginners and people with health issues, period tracking, mood check-ins, water tracking, private groups for friends and an AI coach.
+- **Name and logo:** I chose RepRoad, rejected the first green logos and combined two options into the final one.
+- **Design:** I asked for light and dark modes. After seeing the finished app, I replaced the green look with a simpler, flat coral design.
+- **Setup:** I set up GitHub, Vercel, the Neon database and the Gemini key, and ran the database commands myself.
+- **Database problem:** The live app could not save crews. My local file had a placeholder instead of the real database address. Claude helped me find the cause, and I replaced it and created the tables.
+- **Video:** I decided on the phone frame, the real-life scenes and the "Next up" ending.
