@@ -29,6 +29,7 @@ export type Day = {
   choice: "normal" | "short" | "rest";
   feelFine: boolean;
   glasses: number;
+  sessionsDone: number;
 };
 
 export type Device = {
@@ -38,6 +39,20 @@ export type Device = {
   /** First day of the last cycle, and which of its days feel tough (1 is the first). */
   cycle: { startDate: string | null; toughDays: number[] };
   water: { goal: number; remind: boolean; lastGlassAt: number };
+  /** Total sessions this phone knows about. It only goes up. */
+  showUps: number;
+  lastSession: (SessionResult & { at: number; saved: boolean }) | null;
+  /** Finished sessions the server has not confirmed yet. */
+  pending: PendingSession[];
+};
+
+export type SessionResult = { id: string; effort: number; moves: number; comeback: boolean };
+
+export type PendingSession = {
+  id: string;
+  finishedAt: number;
+  seconds: number;
+  done: { exerciseId: string; count: number }[];
 };
 
 /** What "Skip, just start me off" uses: a beginner, 10 minutes, no equipment. */
@@ -55,13 +70,16 @@ export const STARTER_PROFILE: Profile = {
   cycleOn: false,
 };
 
-export const EMPTY_DAY: Day = { checkIn: {}, choice: "normal", feelFine: false, glasses: 0 };
+export const EMPTY_DAY: Day = { checkIn: {}, choice: "normal", feelFine: false, glasses: 0, sessionsDone: 0 };
 
 const EMPTY: Device = {
   profile: null,
   days: {},
   cycle: { startDate: null, toughDays: [1, 2] },
   water: { goal: DEFAULT_GLASSES, remind: false, lastGlassAt: 0 },
+  showUps: 0,
+  lastSession: null,
+  pending: [],
 };
 
 /** The only profile fields the server may see. */
@@ -84,7 +102,7 @@ function read(): Device {
   }
 }
 
-function getDevice() {
+export function getDevice() {
   return (current ??= read());
 }
 
@@ -96,6 +114,15 @@ export function updateDevice(change: (device: Device) => Device) {
     // Private mode can block storage. The app still works until the tab closes.
   }
   listeners.forEach((listener) => listener());
+}
+
+/** Removes everything this app has saved in the browser. */
+export function clearDevice() {
+  for (const store of [localStorage, sessionStorage]) {
+    Object.keys(store)
+      .filter((key) => key.startsWith("reproad."))
+      .forEach((key) => store.removeItem(key));
+  }
 }
 
 export function updateDay(date: string, change: Partial<Day>) {

@@ -50,7 +50,8 @@ export const EXERCISES: Exercise[] = [
   move({ ...warmUp, id: "heel-toe-rock", name: "Heel to toe rock", howTo: "Hold a wall. Rock slowly from your heels to your toes.", group: "mobility", muscles: "Feet and calves", loads: [], gentle: true, harder: "calf-raise" }),
 
   // ---- Main moves ----
-  move({ ...main, id: "sit-to-stand", name: "Sit to stand", howTo: "Sit on a steady chair, stand up tall, then sit down slowly.", group: "legs", muscles: "Thighs and glutes", needs: "chair", loads: ["knees"], amount: [8, 10, 14], harder: "squat", camera: true }),
+  move({ ...main, id: "sit-to-stand", name: "Sit to stand", howTo: "Sit on a steady chair, stand up tall, then sit down slowly.", group: "legs", muscles: "Thighs and glutes", needs: "chair", loads: ["knees"], amount: [8, 10, 14], easier: "small-squat", harder: "squat", camera: true }),
+  move({ ...main, id: "small-squat", name: "Small squat", howTo: "Sit back just a little, then stand tall.", group: "legs", muscles: "Thighs and glutes", loads: ["knees", "back"], amount: [8, 10, 14], harder: "squat" }),
   move({ ...main, id: "squat", name: "Squat", howTo: "Sit back as if there is a chair, then stand tall.", group: "legs", muscles: "Thighs and glutes", loads: ["knees", "back"], amount: [8, 12, 16], easier: "sit-to-stand", harder: "jump-squat", camera: true }),
   move({ ...main, id: "reverse-lunge", name: "Reverse lunge", howTo: "Step one foot back, bend both knees, then return. Swap sides each time.", group: "legs", muscles: "Thighs and glutes", loads: ["knees", "back"], fromStep: 1, amount: [6, 10, 14], easier: "squat" }),
   move({ ...main, id: "jump-squat", name: "Jump squat", howTo: "Squat, jump lightly and land softly on bent knees.", group: "legs", muscles: "Thighs and glutes", impact: "high", loads: ["knees", "back"], fromStep: 2, amount: [6, 8, 10], easier: "squat" }),

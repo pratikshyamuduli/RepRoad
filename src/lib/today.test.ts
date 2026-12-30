@@ -32,7 +32,7 @@ describe("dates and cycle", () => {
   });
 
   it("is gentler on a tough day only when cycle-aware sessions are on", () => {
-    const device: Device = { profile: null, days: {}, cycle: { startDate: "2026-12-29", toughDays: [2] }, water: { goal: 8, remind: false, lastGlassAt: 0 } };
+    const device: Device = { profile: null, days: {}, cycle: { startDate: "2026-12-29", toughDays: [2] }, water: { goal: 8, remind: false, lastGlassAt: 0 }, showUps: 0, lastSession: null, pending: [] };
     const minutes = (cycleOn: boolean, date = "2026-12-30") =>
       planForToday(device, { ...STARTER_PROFILE, cycleOn }, EMPTY_DAY, date, 0).minutes;
     expect(minutes(true)).toBeLessThan(minutes(false));

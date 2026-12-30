@@ -1,6 +1,6 @@
 // Builds today's session. A pure function: same input, same plan. No AI, no storage,
 // no network. The safety rules live in isAllowed, and plan.test.ts tries every mix of them.
-import { EXERCISES, type Area, type Equipment, type Exercise } from "@/data/exercises";
+import { EXERCISES, EXERCISE_BY_ID, type Area, type Equipment, type Exercise } from "@/data/exercises";
 import {
   EXTRA_MINUTES,
   GENTLE_MAX_MINUTES,
@@ -60,6 +60,8 @@ export type Plan = {
   change: "none" | "shorter" | "lighter" | "longer";
   offerBreathing: boolean;
   seeDoctor: boolean;
+  step: 0 | 1 | 2;
+  lowImpact: boolean;
 };
 
 const CONDITIONS: GoEasy[] = ["breathing", "heart", "pregnancy", "recovering"];
@@ -122,7 +124,32 @@ export function makePlan(input: PlanInput): Plan {
     change: input.short ? "none" : today.change,
     offerBreathing: today.change === "shorter",
     seeDoctor: gentleOnly,
+    step,
+    lowImpact,
   };
+}
+
+/**
+ * The easier or harder version of a move, or null. It follows the chain until it finds
+ * one this person is allowed to do, so a swap can never break the safety rules.
+ */
+export function swapMove(
+  from: PlannedMove,
+  way: "easier" | "harder",
+  person: { goEasy: GoEasy[]; equipment: Equipment[] },
+  plan: Pick<Plan, "step" | "lowImpact">,
+): PlannedMove | null {
+  let next = EXERCISE_BY_ID.get(from.exercise[way] ?? "");
+  while (next) {
+    const tooHard = plan.lowImpact && next.impact === "high";
+    if (!tooHard && isAllowed(next, person.goEasy, person.equipment)) {
+      // Keep the size of today's session: a lighter day stays lighter after a swap.
+      const share = from.amount / from.exercise.amount[plan.step];
+      return { exercise: next, amount: scaled(next, plan.step, share) };
+    }
+    next = EXERCISE_BY_ID.get(next[way] ?? "");
+  }
+  return null;
 }
 
 /** Turns the check-in and the cycle day into one change, with the reason in words. */

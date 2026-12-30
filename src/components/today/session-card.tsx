@@ -29,6 +29,18 @@ export function SessionCard({ plan, day, date, usualMinutes }: SessionCardProps)
     );
   }
 
+  if (day.sessionsDone > 0) {
+    return (
+      <Card className="flex flex-col gap-3 p-6">
+        <h2 className="text-2xl leading-tight font-extrabold">You showed up today</h2>
+        <p className="text-soft">That counts. Rest now, or go again if you feel like it.</p>
+        <Button variant="secondary" className="mt-3" onClick={() => router.push("/session")}>
+          Go again
+        </Button>
+      </Card>
+    );
+  }
+
   const names = plan.moves.map((m) => m.exercise.name).join(", ");
   const backLabel = plan.change === "longer" ? `Keep it to ${usualMinutes} minutes` : "I feel fine, normal session";
 

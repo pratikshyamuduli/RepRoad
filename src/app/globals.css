@@ -259,3 +259,13 @@ body {
   color: var(--text-soft);
   font-weight: 500;
 }
+
+/* A counted rep. */
+.pop {
+  animation: pop 180ms ease-out;
+}
+@keyframes pop {
+  from {
+    transform: scale(1.25);
+  }
+}

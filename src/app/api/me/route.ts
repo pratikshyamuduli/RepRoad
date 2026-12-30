@@ -1,10 +1,11 @@
 // GET returns the current guest and creates one on the first visit.
+// DELETE removes the guest and everything that belongs to it.
 // PATCH saves nickname, colour and level. Nothing else from the phone is accepted.
 import { count, eq } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "@/db";
 import { guests, sessions } from "@/db/schema";
-import { getGuest, getOrCreateGuest } from "@/lib/guest";
+import { deleteGuest, getGuest, getOrCreateGuest } from "@/lib/guest";
 
 // strictObject refuses unknown fields, so health answers can never be saved by mistake.
 const ProfileInput = z.strictObject({
@@ -45,5 +46,15 @@ export async function PATCH(request: Request) {
   } catch (error) {
     console.error("Could not save the guest", error);
     return Response.json({ error: "Could not save your profile" }, { status: 503 });
+  }
+}
+
+export async function DELETE() {
+  try {
+    await deleteGuest();
+    return Response.json({ ok: true });
+  } catch (error) {
+    console.error("Could not delete the guest", error);
+    return Response.json({ error: "Could not delete your data" }, { status: 503 });
   }
 }

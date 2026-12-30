@@ -1,5 +1,6 @@
 // Loads the guest profile. The first call is also what creates it, without a login.
 import useSWR from "swr";
+import { useDevice } from "./device";
 
 export type GuestProfile = {
   nickname: string | null;
@@ -16,4 +17,11 @@ async function load(url: string): Promise<GuestProfile> {
 
 export function useGuest() {
   return useSWR("/api/me", load);
+}
+
+/** Total sessions, right away and offline: the server's count plus what is still waiting here. */
+export function useShowUps() {
+  const device = useDevice();
+  const { data: guest } = useGuest();
+  return Math.max(device?.showUps ?? 0, (guest?.showUps ?? 0) + (device?.pending.length ?? 0));
 }

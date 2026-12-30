@@ -44,3 +44,24 @@ One entry per phase: what was asked, what was generated and what broke.
 
 **What I fixed or decided myself**
 
+
+## Phase 3A: Session player, saving and "Delete everything" (30 Dec 2026)
+
+**Tool:** Claude Code
+
+**Asked for**
+- SPEC.md section 6.4, part A: a session player with a tap counter that replaces the preview, saving that never counts a session twice, and "Delete everything" in You.
+
+**Generated**
+- `src/lib/player.ts`, the player rules without any screen code, and the move, rest and end screens.
+- An animated stick figure for every move, drawn from two poses in `src/data/poses.ts`.
+- Easier and harder swaps that pass the same go-easy rules as the plan. A "Small squat" was added so a squat has an easier version without a chair.
+- `/api/sessions`. The server works out the moves again, with a limit per minute. Sessions are kept on the phone until the server confirms them.
+- "Delete everything", which deletes the server rows first and then clears the phone.
+
+**Broke, and how it was solved**
+- One type error in the code that keeps the screen on.
+- Saving, retrying, offline use and deleting were checked against a temporary in-memory Postgres, not the real database.
+
+**What I fixed or decided myself**
+

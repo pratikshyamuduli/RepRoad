@@ -26,6 +26,13 @@ export async function getGuest(): Promise<Guest | null> {
   return guest ?? null;
 }
 
+/** Deletes the guest. Their sessions, posts and memberships go with the row (see schema.ts). */
+export async function deleteGuest() {
+  const guest = await getGuest();
+  if (guest) await getDb().delete(guests).where(eq(guests.id, guest.id));
+  (await cookies()).delete(COOKIE);
+}
+
 /** Same as getGuest, but makes a new guest when there is none. Route handlers only. */
 export async function getOrCreateGuest(): Promise<Guest> {
   const existing = await getGuest();

@@ -3,10 +3,13 @@
 // the same on the server. If the server is down it tries again on the next load.
 import { useEffect } from "react";
 import { toServerProfile, useDevice } from "@/lib/device";
+import { flushSessions } from "@/lib/sessions";
 import { useGuest } from "@/lib/use-guest";
 
 export function GuestSync() {
-  const profile = useDevice()?.profile;
+  const device = useDevice();
+  const profile = device?.profile;
+  const waiting = device?.pending.length ?? 0;
   const { data: guest, mutate } = useGuest();
 
   useEffect(() => {
@@ -28,6 +31,19 @@ export function GuestSync() {
       })
       .catch(() => {}); // offline: the phone keeps its copy
   }, [profile, guest, mutate]);
+
+  // Send finished sessions that did not reach the server. Wait for the guest first,
+  // so two requests never create two guests.
+  useEffect(() => {
+    if (!guest || waiting === 0) return;
+    flushSessions();
+    window.addEventListener("online", flushSessions);
+    window.addEventListener("focus", flushSessions);
+    return () => {
+      window.removeEventListener("online", flushSessions);
+      window.removeEventListener("focus", flushSessions);
+    };
+  }, [guest, waiting]);
 
   return null;
 }
