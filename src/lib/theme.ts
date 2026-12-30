@@ -7,7 +7,7 @@ const SPLASH_KEY = "reproad.splash";
 const CHANGED = "reproad:theme";
 
 /** Browser toolbar colours. They match --bg in globals.css. */
-export const TOOLBAR: Record<Theme, string> = { dark: "#050706", light: "#F3F4F6" };
+export const TOOLBAR: Record<Theme, string> = { dark: "#111214", light: "#F3F4F6" };
 
 /**
  * Runs in <head> before the first paint, so the wrong theme never flashes.

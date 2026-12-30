@@ -7,7 +7,7 @@ type ChoiceProps = ComponentProps<"button"> & {
 };
 
 const picked = {
-  accent: "border-accent bg-accent-soft text-text",
+  accent: "border-text bg-picked text-text",
   mood: "border-mood bg-mood/20 text-text",
 };
 

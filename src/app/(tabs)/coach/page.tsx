@@ -118,7 +118,7 @@ export default function CoachPage() {
 
 function Bubble({ message }: { message: ChatMessage }) {
   if (message.from === "you") {
-    return <li className="max-w-[85%] self-end rounded-[20px] rounded-br-md bg-accent-soft px-4 py-3 break-words whitespace-pre-line">{message.text}</li>;
+    return <li className="max-w-[85%] self-end rounded-[20px] rounded-br-md bg-picked px-4 py-3 break-words whitespace-pre-line">{message.text}</li>;
   }
   return (
     <li className="card max-w-[88%] rounded-[20px] rounded-bl-md px-4 py-3 break-words">

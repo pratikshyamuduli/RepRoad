@@ -52,7 +52,7 @@ export function NameStep({ draft, change, isAdult, setIsAdult }: StepProps) {
         </div>
       </Group>
       <Choice selected={isAdult} onClick={() => setIsAdult(!isAdult)} className="flex min-h-13 items-center gap-3 text-left text-base">
-        <span className={`grid size-6 shrink-0 place-items-center rounded-md border ${isAdult ? "border-accent bg-accent text-on-accent" : "border-soft"}`}>
+        <span className={`grid size-6 shrink-0 place-items-center rounded-md border ${isAdult ? "border-text bg-text text-bg" : "border-soft"}`}>
           {isAdult && <Check size={16} strokeWidth={3} />}
         </span>
         I&apos;m 18 or older

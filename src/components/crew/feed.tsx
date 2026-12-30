@@ -55,7 +55,7 @@ export function Feed({ crew }: { crew: Crew }) {
               aria-pressed={entry.cheered}
               aria-label={`Cheer, ${entry.cheers} so far`}
               onClick={() => cheer(entry)}
-              className={`flex min-h-11 min-w-14 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold ${entry.cheered ? "bg-accent-soft text-accent" : "bg-quiet text-soft"}`}
+              className={`flex min-h-11 min-w-14 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold ${entry.cheered ? "bg-picked text-text" : "bg-quiet text-soft"}`}
             >
               <Heart size={18} fill={entry.cheered ? "currentColor" : "none"} /> {entry.cheers}
             </button>

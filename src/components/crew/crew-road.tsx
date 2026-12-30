@@ -34,11 +34,11 @@ export function CrewRoad({ moves }: { moves: number }) {
         <path d={ROAD} stroke="var(--line)" strokeWidth="13" strokeLinecap="round" />
         <path ref={travelled} d={ROAD} pathLength={1} stroke="var(--crew)" strokeWidth="13" strokeLinecap="round" strokeDasharray="1 2" strokeDashoffset="1" />
         {FIRST_ROAD.stops.map((stop, i) => (
-          <circle key={stop.name} cx={STOP_X[i]} cy="62" r="7" fill={moves >= stop.atMoves ? "var(--crew)" : "var(--card-to)"} stroke="var(--text)" strokeWidth="2.5" />
+          <circle key={stop.name} cx={STOP_X[i]} cy="62" r="7" fill={moves >= stop.atMoves ? "var(--crew)" : "var(--card)"} stroke="var(--text)" strokeWidth="2.5" />
         ))}
         <g ref={marker} transform="translate(31 62)">
-          <circle r="13" fill="var(--accent-soft)" />
-          <circle r="8" fill="var(--accent)" stroke="var(--card-to)" strokeWidth="3" />
+          <circle r="13" fill="var(--picked)" />
+          <circle r="8" fill="var(--accent)" stroke="var(--card)" strokeWidth="3" />
         </g>
       </svg>
       <ol className="grid grid-cols-5 text-center text-[11px] text-soft">

@@ -64,7 +64,7 @@ export function Player(props: PlayerProps) {
           <X size={22} />
         </button>
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-quiet" role="progressbar" aria-label="Session progress" aria-valuenow={index} aria-valuemin={0} aria-valuemax={steps.length}>
-          <div className="h-full origin-left bg-accent transition-transform duration-300" style={{ transform: `scaleX(${index / steps.length})` }} />
+          <div className="h-full origin-left bg-text transition-transform duration-300" style={{ transform: `scaleX(${index / steps.length})` }} />
         </div>
         <button type="button" aria-label="Pause" onClick={pause} disabled={mode === "ready"} className="-mr-2 grid size-11 shrink-0 place-items-center text-soft disabled:invisible">
           <Pause size={22} />

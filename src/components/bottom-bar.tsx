@@ -15,7 +15,7 @@ export function BottomBar() {
   return (
     <nav
       aria-label="Main"
-      className="absolute inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-20 rounded-[26px] border border-line bg-glass backdrop-blur-xl"
+      className="absolute inset-x-0 bottom-0 z-20 border-t border-line bg-card px-4 pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="flex p-1.5">
         {TABS.map(({ href, label, icon }) => {
@@ -25,7 +25,7 @@ export function BottomBar() {
               <Link
                 href={href}
                 aria-current={selected ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-[20px] text-[11px] font-bold transition-colors ${selected ? "text-accent" : "text-soft"}`}
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-[20px] text-[11px] font-bold transition-colors ${selected ? "bg-accent text-on-accent" : "text-soft"}`}
               >
                 {icon}
                 {label}

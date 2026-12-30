@@ -125,7 +125,7 @@ function draw(canvas: HTMLCanvasElement | null, picture: HTMLVideoElement, point
   const { width, height } = canvas;
   pen.lineWidth = width / 90;
   pen.lineCap = "round";
-  pen.strokeStyle = getComputedStyle(canvas).getPropertyValue("--accent");
+  pen.strokeStyle = getComputedStyle(canvas).getPropertyValue("--text");
   pen.beginPath();
   for (const [a, b] of BONES) {
     if ((points[a].visibility ?? 1) < 0.5 || (points[b].visibility ?? 1) < 0.5) continue;
